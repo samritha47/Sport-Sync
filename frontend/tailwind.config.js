@@ -1,0 +1,1 @@
+export default { content: ['./index.html', './src/**/*.{js,jsx}'], theme: { extend: { colors: { ink: '#18231d', leaf: '#315c43', mint: '#dcebdc', cream: '#f5f7ef', peach: '#f5d9c8' }, boxShadow: { soft: '0 18px 55px rgba(35,55,40,.08)' } } }, plugins: [] };

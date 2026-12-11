@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { protect } from '../middleware/auth.js';
+import { listGames, createGame, joinGame, deleteGame, myGames } from '../controllers/gameController.js';
+const router = Router();
+router.use(protect);
+router.get('/', listGames);
+router.get('/mine', myGames);
+router.post('/', createGame);
+router.post('/:id/join', joinGame);
+router.delete('/:id', deleteGame);
+export default router;

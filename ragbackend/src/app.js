@@ -1,0 +1,17 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import multer from 'multer';
+import rateLimit from 'express-rate-limit';
+import { uploadDocument, chat } from './controllers/ragController.js';
+const app = express();
+app.use(helmet());
+app.use(cors({ origin: (process.env.RAG_CLIENT_ORIGIN || 'http://localhost:5174').split(',').map(s=>s.trim()) }));
+app.use(express.json({ limit: '1mb' }));
+app.use('/api', rateLimit({ windowMs: 15*60*1000, limit: 100 }));
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10*1024*1024 }, fileFilter: (req,file,cb) => file.mimetype === 'application/pdf' || file.originalname.toLowerCase().endsWith('.pdf') ? cb(null,true) : cb(new Error('Only PDF files are allowed')) });
+app.get('/api/health',(req,res)=>res.json({status:'ok',service:'sportsync-rag'}));
+app.post('/api/documents', upload.single('document'), uploadDocument);
+app.post('/api/chat', chat);
+app.use((err,req,res,next)=>{ console.error(err.message); res.status(err.status || 500).json({message:err.message || 'RAG service error'}); });
+export default app;

@@ -1,0 +1,12 @@
+import mongoose from 'mongoose';
+
+const auditLogSchema = new mongoose.Schema({
+  actor: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  action: { type: String, required: true },
+  resource: { type: String, default: '' },
+  resourceId: { type: String, default: '' },
+  tenantId: { type: String, default: 'public' },
+  details: { type: Object, default: {} }
+}, { timestamps: true });
+
+export default mongoose.model('AuditLog', auditLogSchema);

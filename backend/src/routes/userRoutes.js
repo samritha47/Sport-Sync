@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { protect, allowRoles } from '../middleware/auth.js';
+import { updateProfile, listUsers, auditLogs } from '../controllers/userController.js';
+import { uploadAvatar } from '../controllers/uploadController.js';
+import { upload } from '../middleware/upload.js';
+const router = Router();
+router.use(protect);
+router.patch('/me', updateProfile);
+router.post('/me/avatar', upload.single('avatar'), uploadAvatar);
+router.get('/', allowRoles('admin'), listUsers);
+router.get('/audit-logs', allowRoles('admin'), auditLogs);
+export default router;
